@@ -1,6 +1,6 @@
 import React from "react"
 
-const Code = props => {
+const Code = (props) => {
   return (
     <div
       style={{

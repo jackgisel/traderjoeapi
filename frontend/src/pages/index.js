@@ -2,11 +2,10 @@ import React from "react"
 
 import Layout from "../components/layout"
 import Code from "../components/code"
-import SEO from "../components/seo"
+import Seo from "../components/seo"
 
 const IndexPage = () => (
   <Layout>
-    <SEO title="Home" />
     <h1>A complete recipe book api for Trader Joe's</h1>
     <p>
       This is a super simple API for getting recipes from Trader Joe's. This API
@@ -39,5 +38,7 @@ const IndexPage = () => (
     <br></br>
   </Layout>
 )
+
+export const Head = () => <Seo title="Home" />
 
 export default IndexPage

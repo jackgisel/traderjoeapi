@@ -1,1 +1,3 @@
 node_modules/
+# Firebase service account key (never commit)
+permissions.json

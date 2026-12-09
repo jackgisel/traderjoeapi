@@ -1,17 +1,19 @@
-const functions = require('firebase-functions'); // create functions
-const admin = require('firebase-admin'); // functions can access firebase backend
+// firebase-functions/v1 keeps this deployed as the same 1st-gen HTTPS function
+const functions = require('firebase-functions/v1'); // create functions
+const { initializeApp, cert } = require('firebase-admin/app'); // functions can access firebase backend
+const { getFirestore } = require('firebase-admin/firestore');
 const express = require('express'); // creates a server instance
 const cors = require('cors'); // allows your functions to run somewhere separate
 const app = express();
 app.use(cors({ origin: true }));
 
 var serviceAccount = require('./permissions.json');
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
+initializeApp({
+  credential: cert(serviceAccount),
   databaseURL: 'https://groceasy-ec29b.firebaseio.com'
 });
 
-const db = admin.firestore();
+const db = getFirestore();
 
 // read all recipes
 app.get('/api/recipes', (req, res) => {
